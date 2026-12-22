@@ -1,0 +1,760 @@
+:root {
+  color-scheme: dark;
+  --black: #090909;
+  --surface: #141414;
+  --white: #f5f2ef;
+  --muted: #b7b0ad;
+  --blood: #a20f25;
+  --blood-bright: #d21e38;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: "Noto Serif TC", "Noto Serif", serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.2rem clamp(1.5rem, 7vw, 7rem);
+  border-bottom: 1px solid rgb(245 242 239 / 14%);
+  background: var(--black);
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.brand-mark {
+  color: var(--blood-bright);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.edition {
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+.top-nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.top-nav a {
+  padding: 0.4rem 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.top-nav a:hover,
+.top-nav a:focus-visible,
+.top-nav a.active {
+  color: var(--white);
+}
+
+.top-nav a.active {
+  box-shadow: inset 0 -2px var(--blood-bright);
+}
+
+.site-main {
+  overflow: hidden;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: min(60vh, 500px);
+  place-items: center;
+  padding: 5rem 1.5rem;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgb(162 15 37 / 42%), transparent 57%),
+    linear-gradient(180deg, #090909 0%, #171012 70%, #090909 100%);
+  text-align: center;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 12% 8%;
+  border: 1px solid rgb(210 30 56 / 24%);
+  content: "";
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.hero h1 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(2.6rem, 8vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  text-shadow: 0 0 36px rgb(210 30 56 / 28%);
+}
+
+.hero p {
+  margin: 1.5rem 0 0;
+  color: #d2c9c7;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  letter-spacing: 0.12em;
+}
+
+.hero-content .hero-description { color: #a20f25; }
+
+.about {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) 1.5rem;
+}
+
+.about h2 {
+  margin: 0 0 1.25rem;
+  color: var(--white);
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  letter-spacing: 0.1em;
+}
+
+.about h2::before {
+  display: inline-block;
+  width: 0.22em;
+  height: 1em;
+  margin-right: 0.65em;
+  background: var(--blood-bright);
+  content: "";
+  vertical-align: -0.12em;
+}
+
+.about p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blood-bright);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .brand-wrap {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .hero {
+    min-height: 62vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+  /* 角色介紹頁面 */
+.character-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 30px;
+}
+
+/* 頁面大標題 */
+.character-title {
+  text-align: center;
+  font-size: 3rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 60px;
+  color: var(--white);
+}
+
+/* 每一塊角色介紹 */
+.character-card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 35px 0;
+  border-bottom: 1px solid #333;
+}
+
+/* 左側角色照片 */
+.character-card img {
+  width: 40%;
+  height: 280px;
+  object-fit: cover;
+}
+
+/* 右側文字介紹 */
+.character-info {
+  flex: 1;
+}
+
+/* 角色姓名 */
+.character-info h2 {
+  color: #b89b72;
+  font-size: 2rem;
+  margin: 0 0 20px;
+}
+
+/* 角色簡介 */
+.character-info p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.9;
+}
+
+/* 手機版：照片在上，文字在下 */
+@media (max-width: 600px) {
+  .character-card {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .character-card img {
+    width: 100%;
+  }
+
+  .character-info {
+    width: 100%;
+  }
+}/* ===== 首頁海報輪播 ===== */
+
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  background: #090909;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.carousel-slide .hero {
+  height: 100%;
+  min-height: 0;
+  padding: 30px 20px;
+}
+
+.carousel-slide .hero h1 {
+  font-size: clamp(2rem, 7vw, 5rem);
+}
+
+/* 海報圖片 */
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 左右箭頭 */
+
+.carousel-prev,
+.carousel-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 15px 20px;
+  font-size: 25px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.carousel-prev {
+  left: 20px;
+}
+
+.carousel-next {
+  right: 20px;
+}
+
+.carousel-prev:hover,
+.carousel-next:hover {
+  background: var(--blood);
+}
+
+/* 下方圓點 */
+
+.carousel-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 3;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px 14px;
+  border-radius: 20px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #666;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--blood-bright);
+  box-shadow: 0 0 10px var(--blood-bright);
+}
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+  .hero-carousel {
+    height: 500px;
+  }
+}
+/* Nikki 隱藏互動效果 */
+
+.nikki-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  color:#e6d8bd;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.nikki-trigger:hover {
+  color: var(--blood-bright);
+  text-shadow: 0 0 15px var(--blood-bright);
+}
+/* 角色文字簡介互動 */
+
+.character-description {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.character-info .character-description:hover {
+  color: var(--white);
+}
+
+/* 隱藏標語 */
+
+.character-info .hidden-quote {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
+  margin: 0;
+  color: var(--blood-bright);
+  transition: max-height 0.8s ease,
+              opacity 0.8s ease,
+              margin 0.8s ease,
+              visibility 0.8s;
+}
+
+/* 點擊後顯示標語 */
+
+.character-info .hidden-quote.show {
+  max-height: 200px;
+  opacity: 1;
+  visibility: visible;
+  margin-top: 25px;
+  text-shadow: 0 0 12px rgb(210 30 56 / 40%);
+}
+/* ===== 電影預告播放區 ===== */
+ .trailer-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.trailer-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.trailer-video iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: none;
+}
+
+.trailer-label {
+  color: #b89b72;
+  font-size: 0.9rem;
+  letter-spacing: 0.35em;
+  margin: 0;
+}
+
+.trailer-title {
+  color: #e6d8bd;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 0.12em;
+  margin: 10px 0;
+}
+
+.trailer-subtitle {
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+/* YouTube 影片播放器 */
+
+.trailer-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid #4a3035;
+  box-shadow: 0 0 40px rgb(162 15 37 / 15%);
+}
+
+.trailer-video iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: none;
+}
+
+/* 電影標語 */
+
+.trailer-quote {
+  color: #b89b72;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  margin-top: 30px;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .trailer-section {
+    padding: 50px 20px;
+  }
+}
+/* ===== 幕後製作頁面 ===== */
+
+.production-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px 30px;
+}
+
+.production-heading {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.production-heading h1 {
+  color: #e6d8bd;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 0.15em;
+  margin: 0;
+}
+
+.production-heading p {
+  color: #b89b72;
+  letter-spacing: 0.2em;
+}
+
+/* 設計理念 */
+
+.design-concept {
+  padding-bottom: 40px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #333;
+}
+
+.design-concept h2 {
+  color: #e6d8bd;
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+}
+
+.design-concept h3 {
+  color: #b89b72;
+}
+
+.design-concept p {
+  color: var(--muted);
+  line-height: 2;
+}
+
+/* 配色色票 */
+
+.color-palette {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.color-palette span {
+  width: 45px;
+  height: 45px;
+  border: 1px solid #555;
+}
+
+/* 文件卡片 */
+
+.production-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.production-card {
+  display: block;
+  background: #161313;
+  border: 1px solid #504039;
+  padding: 35px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.production-card h2 {
+  color: #e6d8bd;
+  font-size: 1.8rem;
+  margin-top: 0;
+}
+
+.production-card h3 {
+  color: #b89b72;
+}
+
+.production-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.production-card span {
+  display: block;
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid #504039;
+  color: #b89b72;
+}
+
+/* 滑鼠移入效果 */
+
+.production-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--blood-bright);
+  box-shadow: 0 0 25px rgb(162 15 37 / 20%);
+}
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+  .production-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .production-section {
+    padding: 40px 20px;
+  }
+
+  .production-card {
+    padding: 25px;
+  }
+}
+/* ===== 內頁主視覺 ===== */
+
+.hero.page-hero {
+  min-height: 400px;
+  padding: 60px 30px;
+}
+
+.page-hero h1 {
+  font-size: clamp(2.6rem, 8vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+}
+
+.page-hero .hero-content {
+  max-width: 1000px;
+}
+
+.page-hero .hero-description {
+  color: #b89b72;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  letter-spacing: 0.12em;
+}
+/* 手機版 */
+
+@media (max-width: 600px) {
+  .hero.page-hero {
+    min-height: 280px;
+    padding: 40px 20px;
+  }
+}
+/* ===== 電影評分與即時統計 ===== */
+
+.audience-rating {
+  max-width: 1100px;
+  margin: 60px auto 0;
+  padding: 30px 20px;
+  border-top: 1px solid #3d2529;
+}
+
+.rating-frame {
+  display: block;
+  width: 100%;
+  height: 850px;
+  border: none;
+  background: #090909;
+}
+
+@media (max-width: 600px) {
+  .audience-rating {
+    padding: 20px 10px;
+  }
+
+  .rating-frame {
+    height: 900px;
+  }
+}
+/* ===== OBSESSION 心理測驗 ===== */
+
+.quiz-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 70px 25px;
+  text-align: center;
+}
+
+.quiz-title {
+  color: #f5f2ef;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  letter-spacing: 0.1em;
+}
+
+.quiz-subtitle {
+  color: #b7b0ad;
+  margin-bottom: 40px;
+}
+
+.quiz-box {
+  padding: clamp(25px, 5vw, 50px);
+  background: linear-gradient(145deg, #191214, #090909);
+  border: 1px solid #493238;
+}
+
+#quiz-progress {
+  color: #b89b72;
+  font-size: 0.9rem;
+  letter-spacing: 0.25em;
+}
+
+#quiz-question {
+  color: #f5f2ef;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  line-height: 1.8;
+  margin: 30px 0;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  padding: 18px 20px;
+  margin: 15px 0;
+  background: #171314;
+  border: 1px solid #493238;
+  color: #d2c9c7;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.quiz-option:hover {
+  background: #36161d;
+  border-color: #b89b72;
+  color: #f5f2ef;
+  transform: translateY(-2px);
+}
+
+#quiz-result h2 {
+  color: #b89b72;
+  font-size: 2rem;
+}
+
+#quiz-result p {
+  color: #d2c9c7;
+  line-height: 1.9;
+}
+
+.quiz-score {
+  color: #d4af7a;
+  font-size: 4rem;
+  margin: 20px 0;
+}
+
+.quiz-restart {
+  padding: 12px 30px;
+  background: #b89b72;
+  color: #090909;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 25px;
+}

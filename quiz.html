@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obsession Test｜OBSESSION</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <div class="brand-wrap">
+      <div class="brand-mark">Xiaomai.studio12</div>
+      <div class="edition">OBSESSION</div>
+    </div>
+
+    <nav class="top-nav">
+      <a href="index.html">Home</a>
+      <a href="members.html">Character</a>
+      <a href="production.html">Production</a>
+      <a href="quiz.html" class="active">Obsession Test</a>
+    </nav>
+
+  </header>
+
+  <main class="site-main">
+
+    <!-- 頁面主視覺 -->
+    <section class="hero page-hero">
+      <div class="hero-content">
+        <h1>OBSESSION TEST</h1>
+        <p class="hero-description">
+          How far would you go for love?
+        </p>
+      </div>
+    </section>
+
+    <!-- 心理測驗 -->
+    <section class="quiz-section">
+
+      <h2 class="quiz-title">你的愛情執念有多深？</h2>
+
+      <p class="quiz-subtitle">
+        如果愛情有代價，你願意付出多少？
+      </p>
+
+      <div class="quiz-box">
+
+        <p id="quiz-progress">QUESTION 01 / 03</p>
+
+        <h3 id="quiz-question"></h3>
+
+        <div id="quiz-options"></div>
+
+        <div id="quiz-result" hidden></div>
+
+      </div>
+
+    </section>
+
+  </main>
+<script>
+
+  const questions = [
+    {
+      question: "如果你擁有一根能實現願望的柳枝，你會許下什麼願望？",
+      options: [
+        { text: "讓我和暈船對象永遠在一起。", score: 2 },
+        { text: "希望能與喜歡的人有更多相處機會。", score: 1 },
+        { text: "成為理想中的模樣。", score: 0 }
+      ]
+    },
+
+    {
+      question: "喜歡的人已經三個小時沒有回覆訊息，你會怎麼做？",
+      options: [
+        { text: "應該在忙吧，先做自己的事情。", score: 0 },
+        { text: "假裝不在意，但偷偷期待通知。", score: 1 },
+        { text: "三個小時？他是不是討厭我。", score: 2 }
+      ]
+    },
+
+    {
+      question: "如果一段愛情的代價是失去自由，你還會選擇它嗎？",
+      options: [
+        { text: "只要能在一起，我可能還是會心動。", score: 2 },
+        { text: "會猶豫，但這個代價似乎太大了。", score: 1 },
+        { text: "不會，失去自由我恨不得單身一輩子。", score: 0 }
+      ]
+    }
+  ];
+
+  let currentQuestion = 0;
+  let totalScore = 0;
+
+  // 顯示題目
+  function showQuestion() {
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("quiz-progress").textContent =
+      "QUESTION 0" + (currentQuestion + 1) + " / 03";
+
+    document.getElementById("quiz-question").textContent =
+      q.question;
+
+    const options = document.getElementById("quiz-options");
+
+    options.innerHTML = "";
+
+    q.options.forEach(option => {
+
+      const button = document.createElement("button");
+
+      button.className = "quiz-option";
+      button.textContent = option.text;
+
+      button.onclick = () => chooseAnswer(option.score);
+
+      options.appendChild(button);
+
+    });
+  }
+
+  // 選擇答案
+  function chooseAnswer(score) {
+
+    totalScore += score;
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+      showQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  // 顯示測驗結果
+  function showResult() {
+
+    const percent = Math.round(totalScore / 6 * 100);
+
+    let title = "";
+    let description = "";
+    let tagline = "";
+
+    if (percent <= 33) {
+
+  title = "理智清醒型";
+
+  description =
+    "愛情很重要，但期末成績更重要。即使擁有許願柳枝，你也懂得尊重彼此的自由與選擇。";
+
+  tagline =
+    "Some wishes are better left unspoken.";
+
+} else if (percent <= 66) {
+
+  title = "浪漫暈船型";
+
+  description =
+    "你相信浪漫，也偶爾會因為一則訊息而小鹿亂撞。幸好，你還記得愛情不是人生的唯一必修。";
+
+  tagline =
+    "A little love, a little madness.";
+
+} else {
+
+  title = "OBSESSION 型";
+
+  description =
+    "你的情緒張力已經足以拍成一部心理懸疑電影！不過，別忘了真正的愛情需要雙向選擇，而不是執念。";
+
+  tagline =
+    "Be careful what you wish for.";
+
+}
+
+    document.getElementById("quiz-progress").textContent =
+      "YOUR RESULT";
+
+    document.getElementById("quiz-question").textContent = "";
+
+    document.getElementById("quiz-options").innerHTML = "";
+
+    const result = document.getElementById("quiz-result");
+
+    result.hidden = false;
+
+    result.innerHTML = `
+      <p>你的執念指數</p>
+
+      <div class="quiz-score">${percent}%</div>
+
+      <h2>${title}</h2>
+
+      <p>${description}</p>
+
+      <p>${tagline}</p>
+
+      <button class="quiz-restart" onclick="restartQuiz()">
+        重新測驗
+      </button>
+    `;
+  }
+
+  // 重新測驗
+  function restartQuiz() {
+
+    currentQuestion = 0;
+    totalScore = 0;
+
+    document.getElementById("quiz-result").hidden = true;
+
+    showQuestion();
+  }
+
+  showQuestion();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>愛你致死不渝</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="brand-wrap">
+        <div class="brand-mark">Xiaomai.studio12</div>
+        <div class="edition">OBSESSION</div>
+      </div>
+
+      <nav class="top-nav" aria-label="主導覽">
+  <a href="team project.html" class="active">Home</a>
+  <a href="members.html">Character</a>
+  <a href="production.html">Production</a>
+  <a href="quiz.html">Obsession Test</a>
+</nav>
+    </header>
+
+    <main class="site-main">
+
+      <section class="hero-carousel">
+
+  <!-- 第一頁：電影標題 -->
+  <div class="carousel-slide active">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>OBSESSION</h1>
+        <p class="hero-description">
+          A love only the branch of a willow tree could conjure...
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 第二頁：海報一 -->
+  <div class="carousel-slide">
+    <img src="海報1.jpg" alt="電影海報一">
+  </div>
+
+  <!-- 第三頁：海報二 -->
+  <div class="carousel-slide">
+    <img src="海報2.jpg" alt="電影海報二">
+  </div>
+
+  <!-- 第四頁：海報三 -->
+  <div class="carousel-slide">
+    <img src="海報3.jpg" alt="電影海報三">
+  </div>
+
+  <!-- 左右切換箭頭 -->
+  <button class="carousel-prev" onclick="moveSlide(-1)" aria-label="上一頁">
+    &#10094;
+  </button>
+
+  <button class="carousel-next" onclick="moveSlide(1)" aria-label="下一頁">
+    &#10095;
+  </button>
+
+  <!-- 下方圓點 -->
+  <div class="carousel-dots">
+    <button class="dot active" onclick="showSlide(0)" aria-label="第1頁"></button>
+    <button class="dot" onclick="showSlide(1)" aria-label="第2頁"></button>
+    <button class="dot" onclick="showSlide(2)" aria-label="第3頁"></button>
+    <button class="dot" onclick="showSlide(3)" aria-label="第4頁"></button>
+  </div>
+
+</section>
+
+      <section class="trailer-section">
+
+  <p class="trailer-label">OBSESSION</p>
+
+  <h2 class="trailer-title">OFFICIAL TRAILER</h2>
+
+  <p class="trailer-subtitle">電影預告</p>
+
+  <div class="trailer-video">
+  <iframe
+    src="https://www.youtube.com/embed/YA4J4Ue-2l8"
+    title="OBSESSION Official Trailer"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write;
+           encrypted-media; gyroscope; picture-in-picture;
+           web-share"
+    allowfullscreen>
+  </iframe>
+</div>
+
+  <p class="trailer-quote">
+    Every obsession has a price.
+  </p>
+
+</section>
+<!-- 電影評分與即時統計 -->
+<section class="audience-rating">
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbzgTjv107uA8NU9W7WKlVMOX0WBF1Mt1bRfw4owRphbsJ9YJrQ3ZFXtrKN0SZfLKamgyA/exec"
+    title="OBSESSION 觀眾評分"
+    class="rating-frame">
+  </iframe>
+</section>
+    </main>
+    
+    <script>
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    const slides = document.querySelectorAll(".carousel-slide");
+    const dots = document.querySelectorAll(".dot");
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === currentSlide);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentSlide);
+    });
+  }
+
+  function moveSlide(direction) {
+    showSlide(currentSlide + direction);
+  }
+
+  showSlide(0);
+
+  setInterval(() => {
+    moveSlide(1);
+  }, 5000);
+</script>
+  </body>
+</html>
