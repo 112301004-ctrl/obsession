@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character｜OBSESSION</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="brand-wrap">
+        <div class="brand-mark">Xiaomai.studio12</div>
+        <div class="edition">OBSESSION</div>
+      </div>
+
+      <nav class="top-nav" aria-label="主導覽">
+  <a href="href="index.html">Home</a>
+  <a href="members.html" class="active">Character</a>
+  <a href="production.html">Production</a>
+  <a href="quiz.html">Obsession Test</a>
+</nav>
+    </header>
+
+    <main class="site-main">
+      <section class="hero page-hero">
+  <div class="hero-content">
+    <h1>CHARACTER</h1>
+    <p class="hero-description">
+      Everyone has a secret. Everyone has an obsession.
+    </p>
+  </div>
+</section>
+      <section class="character-section">
+
+        <!-- 角色一 -->
+        <div class="character-card">
+          <img id="bear-photo" src="男主1.png" alt="Bear">
+          <div class="character-info">
+            <h2>邱凡語</h2>
+            <h3><button class="nikki-trigger" onclick="changePhoto('bear-photo', '男主1.png', '男主2.jpg')">Bear
+            </button>
+</h3>
+            <p class="character-description"
+   onclick="toggleQuote('bear-quote')">
+  一名渴望愛情的政大學生，最大的願望不是歐趴，
+  也不是抽到宿舍，而是讓心儀的女孩愛上自己。
+  當願望真的實現，他才發現，有些東西就跟退選期限一樣，
+  一旦錯過，就再也無法回頭。
+</p>
+
+<p id="bear-quote" class="hidden-quote">
+  「早知道就許願期末全過了。」
+</p>
+          </div>
+        </div>
+
+        <!-- 角色二 -->
+        <div class="character-card">
+          <img id="nikki-photo" src="女主1.jpg" alt="Nikki">
+          <div class="character-info">
+            <h2>許馨予</h2>
+            <h3>
+  <button class="nikki-trigger"
+    onclick="changePhoto('nikki-photo', '女主1.jpg', '女主2.jpg')">
+    Nikki
+  </button></h3>
+<p class="character-description"
+   onclick="toggleQuote('nikki-quote')">
+  渴望被愛的她，在一場看似浪漫的邂逅後，逐漸迷失於愛情與執念的界線。
+  曾經，她最大的恐懼是期末被當；如今，真正令人恐懼的，是她的愛。</p>
+<p id="nikki-quote" class="hidden-quote">
+  「學分可以重修，愛情不能重來。」</p>
+          </div>
+        </div>
+
+        <!-- 角色三 -->
+        <div class="character-card">
+          <img id="sarah-photo" src="女配1.jpg" alt="Sarah">
+          <div class="character-info">
+            <h2>黃千鏵</h2>
+            <h3>
+  <button class="nikki-trigger"
+    onclick="changePhoto('sarah-photo', '女配1.jpg', '女配2.png')">
+    Sarah
+  </button>
+</h3>
+           <p class="character-description"
+   onclick="toggleQuote('sarah-quote')">
+  表面上是個理性冷靜的政大女大生，
+  擅長分析感情問題，卻永遠分析不出期末考會考哪裡。
+  當身邊的朋友逐漸陷入一段不尋常的關係，
+  她開始意識到，有些事情比必修被當還要可怕。
+</p>
+
+<p id="sarah-quote" class="hidden-quote">
+  「感情可以旁觀，但分組報告不行。」
+</p>
+          </div>
+        </div>
+
+        <!-- 角色四 -->
+        <div class="character-card">
+          <img id="ian-photo" src="男配1.jpg" alt="Ian">
+          <div class="character-info">
+            <h2>陳宥杉</h2>
+            <h3>
+  <button class="nikki-trigger"
+    onclick="changePhoto('ian-photo', '男配1.jpg', '男配2.jpg')">
+    Ian
+  </button>
+</h3>
+          <p class="character-description"
+   onclick="toggleQuote('ian-quote')">
+  原本只想平安度過大學生活、準時畢業，
+  卻意外被捲入一場失控的愛情風暴。
+  身為朋友，他曾試圖阻止一切，但事實證明，
+  勸戀愛腦清醒比在政大搶到體育課還難。
+</p>
+
+<p id="ian-quote" class="hidden-quote">
+  「我只是來讀大學的，沒打算演恐怖片。」
+</p>
+          </div>
+        </div>
+
+      </section>
+    </main>
+    <script>
+  function changePhoto(id, firstPhoto, secondPhoto) {
+    const photo = document.getElementById(id);
+
+    if (photo.getAttribute("src") === firstPhoto) {
+      photo.src = secondPhoto;
+    } else {
+      photo.src = firstPhoto;
+    }
+  }
+  function toggleQuote(id) {
+  const quote = document.getElementById(id);
+  quote.classList.toggle("show");
+}
+</script>
+  </body>
+</html>
